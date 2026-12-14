@@ -1,0 +1,2 @@
+Place the OpenCity "Mumbai BEST Bus Stops and Depots" .kml file in this folder.
+It is optional: without it the app still runs on GTFS alone.
