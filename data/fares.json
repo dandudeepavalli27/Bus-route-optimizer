@@ -1,0 +1,70 @@
+{
+  "_readme": "Fare tables used by src/fares.py. GTFS feed has no fare_attributes.txt / fare_rules.txt, so fares come from published sources listed here. Edit this file when operators revise fares. 'slabs' = [[max_km, fare_rupees], ...]; beyond the last slab add 'extra_per_step' rupees for every 'extra_step_km'. status: official | indicative | unavailable.",
+  "currency": "INR",
+  "last_reviewed": "2026-12-11",
+  "operators": {
+    "BEST": {
+      "name": "Brihanmumbai Electric Supply & Transport Undertaking",
+      "classes": {
+        "non_ac": {
+          "status": "official",
+          "slabs": [[5, 10], [10, 15], [15, 20], [20, 30], [25, 35], [30, 40], [35, 45], [40, 50], [45, 55], [50, 60]],
+          "extra_step_km": 5, "extra_per_step": 5
+        },
+        "ac": {
+          "status": "official",
+          "slabs": [[5, 12], [10, 20], [15, 30], [20, 35], [25, 40], [30, 45], [35, 50], [40, 55], [45, 60], [50, 65]],
+          "extra_step_km": 5, "extra_per_step": 5
+        }
+      },
+      "child_factor": 0.5,
+      "child_rule": "Children aged 5-12 pay 50% of the adult fare.",
+      "daily_pass": 75,
+      "effective": "2025-05-09",
+      "sources": [
+        "BEST revised fare chart w.e.f. 9 May 2025 (@myBESTBus, as reported by Lokmat Times, 9 May 2025)",
+        "Free Press Journal, 8 May 2025: beyond 50 km an additional Rs 5 per 5 km; child (5-12) half fare; daily pass Rs 75"
+      ]
+    },
+    "NMMT": {
+      "name": "Navi Mumbai Municipal Transport",
+      "classes": {
+        "ac": {
+          "status": "indicative",
+          "anchors": [[2, 10], [13, 27], [40, 65]],
+          "note": "Interpolated between published anchor fares: Rs 10 first 2 km, Rs 27 for 12-14 km, Rs 65 up to 40 km (Free Press Journal, NMMT AC fare revision)."
+        },
+        "non_ac": {"status": "unavailable"}
+      },
+      "sources": ["Free Press Journal: 'Navi Mumbai: NMMT AC bus fares down by 46%'"]
+    },
+    "TMT": {
+      "name": "Thane Municipal Transport",
+      "classes": {
+        "ac": {
+          "status": "indicative",
+          "anchors": [[2, 10], [40, 65]],
+          "note": "Interpolated between published anchor fares: Rs 10 for the first 2 km, Rs 65 maximum (40 km) (Lokmat Times / Free Press Journal, TMT AC fare cut)."
+        },
+        "non_ac": {"status": "unavailable", "note": "TMT ordinary fares have not been revised since July 2015 (FPJ); a full slab table was not found."}
+      },
+      "sources": ["Lokmat Times: 'TMT announces major cuts in fares of AC buses'"]
+    },
+    "KDMT": {
+      "name": "Kalyan-Dombivli Municipal Transport",
+      "classes": {
+        "non_ac": {"status": "unavailable", "note": "Published example: route 82 minimum Rs 5, maximum Rs 20 (Moovit update, Mar 2026)."},
+        "ac": {"status": "unavailable"}
+      },
+      "sources": ["Moovit service update, 20 March 2026 (KDMT route 82)"]
+    },
+    "VVMT": {
+      "name": "Vasai-Virar Municipal Transport",
+      "classes": {
+        "non_ac": {"status": "unavailable", "note": "Reported range: minimum Rs 7, maximum Rs 56 (Motor India). Concessions: women 50% (from 1 Jun 2025); senior citizens free within VVMC limits."},
+        "ac": {"status": "unavailable"}
+      },
+      "sources": ["Motor India: Vasai Virar Transport Service profile", "Free Press Journal, 31 May 2025: 50% concession for women"]
+    }
+  }
+}
